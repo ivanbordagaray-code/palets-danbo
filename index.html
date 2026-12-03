@@ -1025,7 +1025,7 @@ window.PALETS_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwJTQ
       if (state.filtro === 'cerrado' && r.saldo > 0) return false;
       if (q && String(r.p.num).toLowerCase().indexOf(q) < 0 && String(r.p.remito || '').toLowerCase().indexOf(q) < 0) return false;
       return true;
-    }).sort(function (a, b) { return String(a.p.fecha).localeCompare(String(b.p.fecha)) || cmpNum(a.p.num, b.p.num); });
+    }).sort(function (a, b) { return cmpNum(a.p.num, b.p.num); });
     if (!list.length) return '<p class="muted">No hay palets con ese filtro.</p>';
     return list.map(paletCard).join('');
   }
@@ -1246,7 +1246,7 @@ window.PALETS_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwJTQ
     if (state.histView === 'cliente') return listaClientes();
     var q = state.hq.trim().toLowerCase();
     var list = state.salidas.filter(function (s) { return !q || String(s.paletNum).toLowerCase().indexOf(q) >= 0 || String(s.cliente || '').toLowerCase().indexOf(q) >= 0; })
-      .sort(function (a, b) { return String(b.fecha).localeCompare(String(a.fecha)) || String(b.creado).localeCompare(String(a.creado)); });
+      .sort(function (a, b) { return String(b.fecha).localeCompare(String(a.fecha)) || String(b.creado).localeCompare(String(a.creado)) || cmpNum(a.paletNum, b.paletNum); });
     state._hist = list;
     if (!list.length) return '<p class="muted">No hay salidas para mostrar.</p>';
     var P = state.params, tc = 0, tu = 0, tk = 0;
